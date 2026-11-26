@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kounenakis.gr/sitemap.xml
+Sitemap: https://www.kounenakiswoodcraft.gr/sitemap.xml

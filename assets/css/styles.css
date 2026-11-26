@@ -70,6 +70,7 @@ section {
 .hero-wrapper,
 .story-wrapper,
 .services-wrapper,
+.works-wrapper,
 .process-wrapper,
 .where-wrapper,
 .faq-wrapper,
@@ -191,6 +192,10 @@ p {
 .site-header-solid .brand-logo,
 .no-scroll .brand-logo {
   filter: none;
+}
+
+.brand-name {
+  white-space: nowrap;
 }
 
 .brand-name small {
@@ -517,6 +522,132 @@ p {
   max-width: 34em;
 }
 
+/*==== ΟΙ ΔΟΥΛΕΙΕΣ ΜΑΣ ====*/
+.works {
+  padding: 130px 0;
+}
+
+.works h2 {
+  margin-bottom: 56px;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+
+.works-grid li {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+  background: var(--bg-sand);
+  overflow: hidden;
+}
+
+/* οι οριζόντιες πιάνουν 2 στήλες και παίρνουν το ύψος της σειράς */
+.works-grid .works-wide {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+
+.works-grid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* πολύ ψηλή φωτογραφία: φαίνεται ολόκληρη, χωρίς κόψιμο */
+.works-grid .works-fit img {
+  object-fit: contain;
+}
+
+.works-open {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+/* το περίγραμμα μπαίνει από μέσα, αλλιώς το κόβει το overflow του li */
+.works-open:focus-visible {
+  outline: 3px solid var(--wood);
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+.works-open:focus-visible img {
+  opacity: 0.85;
+}
+
+/*==== ΜΕΓΕΘΥΝΣΗ ΦΩΤΟΓΡΑΦΙΑΣ ====*/
+.works-dialog {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+}
+
+.works-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.works-dialog::backdrop {
+  background: rgba(18, 12, 6, 0.92);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* --ratio = πλάτος / ύψος της φωτογραφίας, το βάζει το script.js */
+.works-dialog-img {
+  width: min(94vw, 92vh * var(--ratio, 1));
+  width: min(94vw, 92dvh * var(--ratio, 1));
+  aspect-ratio: var(--ratio, 1);
+  border-radius: 3px;
+  color: #fff;
+}
+
+.works-close,
+.works-arrow {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(18, 12, 6, 0.7);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.works-close {
+  top: 10px;
+  right: 10px;
+}
+
+.works-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  padding-bottom: 5px;
+  font-size: 2.2rem;
+}
+
+.works-prev {
+  left: 10px;
+}
+
+.works-next {
+  right: 10px;
+}
+
 /*==== ΔΙΑΔΙΚΑΣΙΑ ====*/
 .process {
   position: relative;
@@ -756,8 +887,9 @@ footer a {
   text-decoration: none;
 }
 
-@media (max-width: 1024px) {
-  /*==== NAV BAR 1024 ====*/
+/* το μενού γίνεται hamburger στα 1180px: πιο κάτω τα 6 links δεν χωράνε δίπλα στο λογότυπο */
+@media (max-width: 1180px) {
+  /*==== NAV BAR 1180 ====*/
   .navbar {
     height: 72px;
   }
@@ -841,6 +973,9 @@ footer a {
     pointer-events: auto;
   }
 
+}
+
+@media (max-width: 1024px) {
   /*==== ΤΟ ΕΡΓΑΣΤΗΡΙΟ 1024 ====*/
   .story {
     padding: 100px 0;
@@ -868,6 +1003,11 @@ footer a {
 
   .services-groups {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /*==== ΟΙ ΔΟΥΛΕΙΕΣ ΜΑΣ 1024 ====*/
+  .works {
+    padding: 100px 0;
   }
 
   /*==== ΔΙΑΔΙΚΑΣΙΑ 1024 ====*/
@@ -964,6 +1104,24 @@ footer a {
   .services-groups {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  /*==== ΟΙ ΔΟΥΛΕΙΕΣ ΜΑΣ 768 ====*/
+  .works {
+    padding: 80px 0;
+  }
+
+  .works h2 {
+    margin-bottom: 32px;
+  }
+
+  .works-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .works-grid .works-wide {
+    aspect-ratio: 4 / 3;
   }
 
   /*==== ΔΙΑΔΙΚΑΣΙΑ 768 ====*/

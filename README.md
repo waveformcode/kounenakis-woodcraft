@@ -3,8 +3,8 @@
 Στατική ιστοσελίδα, HTML, CSS και JS χωρίς frameworks.
 
 ## Πριν ανέβει
-1. Domain: το `https://kounenakis.gr` είναι προσωρινό. Αν το domain είναι άλλο, άλλαξέ το
-   στο `index.html` (canonical, og:url, og:image, JSON-LD), στο `robots.txt` και στο `sitemap.xml`.
+1. Domain: `https://www.kounenakiswoodcraft.gr`. Αν αλλάξει, άλλαξέ το στο `index.html`
+   (canonical, og:url, og:image, JSON-LD), στο `robots.txt` και στο `sitemap.xml`.
 2. Χάρτης: όταν φτιαχτεί το προφίλ Google, βάλε το embed του στο `index.html` (σχόλιο ΧΑΡΤΗΣ).
 3. Fonts: άλλαξε `--font-head` και `--font-body` στο `assets/css/styles.css`.
 
